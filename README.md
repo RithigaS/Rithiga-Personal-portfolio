@@ -86,4 +86,4 @@ Check out the [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 ---
 
-Made with ❤️ by Ravi Agrahari
+Made with ❤️ by Rithiga S

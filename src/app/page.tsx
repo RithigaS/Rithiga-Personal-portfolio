@@ -5,11 +5,14 @@ import { Projects } from "@/components/Projects";
 import { Skills } from "@/components/Skills";
 import { Experience } from "@/components/Experience";
 import { Contact } from "@/components/Contact";
+import { Certifications } from "@/components/Certifications";
 import dbConnect from "@/lib/mongodb";
 import Project from "@/models/Project";
 import Skill from "@/models/Skill";
 import ExperienceModel from "@/models/Experience";
 import Achievement from "@/models/Achievement";
+import Link from "next/link";
+import { Github, Linkedin, Mail } from "lucide-react";
 
 export const dynamic = "force-dynamic"; // For demo purposes, ensure fresh data
 
@@ -44,25 +47,22 @@ async function getData() {
  * Home Page
  * Server Component that fetches data (Projects, Skills, Experience, Achievements)
  * directly from the database and passes it to client components.
- * This ensures good SEO and fast initial load.
+ * Falls back to empty arrays gracefully if DB is unavailable.
  */
 export default async function Home() {
-  let data;
+  let data = {
+    projects: [] as any[],
+    skills: [] as any[],
+    experience: [] as any[],
+    achievements: [] as any[],
+  };
+  let dbError = false;
+
   try {
     data = await getData();
   } catch (err: any) {
-    console.error("Home Page API Error:", err);
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="bg-destructive/10 text-destructive p-6 rounded-lg max-w-lg">
-          <h1 className="text-xl font-bold mb-2">Error Loading Portfolio</h1>
-          <p className="font-mono text-sm whitespace-pre-wrap">{err.message}</p>
-          <pre className="mt-4 text-xs overflow-auto max-h-48 bg-black/10 p-2">
-            {err.stack}
-          </pre>
-        </div>
-      </div>
-    );
+    console.error("Home Page DB Error (showing static content):", err.message);
+    dbError = true;
   }
 
   return (
@@ -73,16 +73,67 @@ export default async function Home() {
       <Projects projects={data.projects.slice(0, 3)} viewMoreHref="/projects" />
       <Skills skills={data.skills} />
       <Experience experience={data.experience} />
-      <Contact
-        achievements={data.achievements.slice(0, 3)}
-        viewMoreHref="/achievements"
-      />
+      <Certifications achievements={data.achievements} />
+      <Contact />
 
-      <footer className="py-8 text-center text-sm text-muted-foreground border-t bg-secondary/5">
-        <p className="font-serif">
-          © {new Date().getFullYear()} Rithiga S. Crafted with elegance and
-          Next.js.
-        </p>
+      {/* Professional Footer */}
+      <footer className="relative py-12 border-t bg-secondary/10 overflow-hidden">
+        {/* Background gradient */}
+        <div className="absolute inset-0 -z-10 pointer-events-none">
+          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[200px] bg-primary/5 rounded-full blur-[80px]" />
+        </div>
+
+        <div className="container px-6 mx-auto">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+            {/* Brand */}
+            <div className="text-center md:text-left">
+              <p className="text-xl font-serif font-bold text-foreground">
+                Rithiga <span className="text-primary">Sadhasivam</span>
+              </p>
+              <p className="text-sm text-muted-foreground mt-1">
+                Full Stack · Generative AI · AWS Cloud
+              </p>
+            </div>
+
+            {/* Social Links */}
+            <div className="flex items-center gap-4">
+              {[
+                {
+                  icon: Github,
+                  href: `https://github.com/${process.env.NEXT_PUBLIC_GITHUB_USERNAME || ""}`,
+                  label: "GitHub",
+                },
+                {
+                  icon: Linkedin,
+                  href: `https://linkedin.com/in/${process.env.NEXT_PUBLIC_LINKEDIN_USERNAME || ""}`,
+                  label: "LinkedIn",
+                },
+                {
+                  icon: Mail,
+                  href: `mailto:${process.env.NEXT_PUBLIC_EMAIL || ""}`,
+                  label: "Email",
+                },
+              ].map((s) => (
+                <Link
+                  key={s.label}
+                  href={s.href}
+                  target="_blank"
+                  aria-label={s.label}
+                  className="p-2.5 rounded-full border border-border hover:border-primary/40 hover:text-primary hover:bg-primary/5 text-muted-foreground transition-all duration-300"
+                >
+                  <s.icon className="w-4 h-4" />
+                </Link>
+              ))}
+            </div>
+
+            {/* Copyright */}
+            <p className="text-sm text-muted-foreground text-center md:text-right">
+              © {new Date().getFullYear()} Rithiga Sadhasivam.
+              <br className="hidden md:block" />
+              <span className="font-serif italic"> Crafted with elegance & Next.js.</span>
+            </p>
+          </div>
+        </div>
       </footer>
     </main>
   );

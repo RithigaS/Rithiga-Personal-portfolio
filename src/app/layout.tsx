@@ -16,8 +16,29 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
-  title: "Rithiga S | Portfolio",
-  description: "Portfolio of Rithiga S - Full Stack Developer",
+  title: "Rithiga Sadhasivam | Full Stack Developer | Generative AI | AWS Cloud",
+  description:
+    "Recruiter-friendly portfolio of Rithiga Sadhasivam — Software Engineer specializing in Full Stack Development, Generative AI, and AWS Cloud-native systems.",
+  keywords: [
+    "Rithiga Sadhasivam",
+    "Full Stack Developer",
+    "Generative AI",
+    "AWS Cloud",
+    "React",
+    "Next.js",
+    "AI Agents",
+    "RAG",
+    "Amazon Bedrock",
+    "Software Engineer",
+    "AI Procurement",
+    "Knowledgebase",
+  ],
+  openGraph: {
+    title: "Rithiga Sadhasivam | Software Engineer",
+    description:
+      "Building scalable web applications, AI-powered solutions, and cloud-native systems.",
+    type: "website",
+  },
 };
 
 /**

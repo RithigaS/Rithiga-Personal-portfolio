@@ -1,23 +1,12 @@
 "use client";
 
-import { CheckCircle, XCircle, Send, Loader2 } from "lucide-react";
+import { CheckCircle, XCircle, Send, Loader2, Github, Linkedin, Mail as MailIcon, Download } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
-import { Achievements } from "./Achievements";
 import { Sparkles } from "./Sparkles";
 import { useForm } from "react-hook-form";
-
-interface Achievement {
-  _id: string;
-  title: string;
-  description: string;
-  certificateImage?: string;
-}
-
-interface ContactProps {
-  achievements: Achievement[];
-  viewMoreHref?: string;
-}
+import Link from "next/link";
+import { motion } from "framer-motion";
 
 interface ContactFormData {
   name: string;
@@ -26,12 +15,48 @@ interface ContactFormData {
   message: string;
 }
 
+const SOCIAL_LINKS = [
+  {
+    icon: Linkedin,
+    label: "LinkedIn",
+    href: `https://linkedin.com/in/${process.env.NEXT_PUBLIC_LINKEDIN_USERNAME || ""}`,
+    color: "from-blue-500/20 to-blue-600/20",
+    border: "border-blue-400/30",
+    iconColor: "text-blue-500",
+  },
+  {
+    icon: Github,
+    label: "GitHub",
+    href: `https://github.com/${process.env.NEXT_PUBLIC_GITHUB_USERNAME || ""}`,
+    color: "from-gray-500/20 to-gray-700/20",
+    border: "border-gray-400/30",
+    iconColor: "text-foreground",
+  },
+  {
+    icon: MailIcon,
+    label: "Email",
+    href: `mailto:${process.env.NEXT_PUBLIC_EMAIL || ""}`,
+    color: "from-primary/10 to-secondary/20",
+    border: "border-primary/20",
+    iconColor: "text-primary",
+  },
+  {
+    icon: Download,
+    label: "Resume",
+    href: "/resume.pdf",
+    color: "from-green-500/20 to-emerald-500/20",
+    border: "border-green-400/30",
+    iconColor: "text-green-500",
+  },
+];
+
 /**
  * Contact Component
  * Redesigned for Professional Feminine Theme.
  * Elegant contact form and achievement showcase.
+ * Added: Social quick-links (LinkedIn, GitHub, Email, Resume) above form.
  */
-export function Contact({ achievements, viewMoreHref }: ContactProps) {
+export function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<
     "idle" | "success" | "error"
@@ -84,31 +109,49 @@ export function Contact({ achievements, viewMoreHref }: ContactProps) {
   return (
     <section id="contact" className="py-24 bg-secondary/20 relative">
       <div className="container px-6 mx-auto">
-        {/* Achievements Section */}
-        <Achievements achievements={achievements} viewMoreHref={viewMoreHref} />
-
-        {/* Contact Section */}
         <div className="max-w-2xl mx-auto">
-          <div className="text-center mb-16">
+          <div className="text-center mb-10">
             <Sparkles color="hsl(var(--primary))">
               <h2 className="text-4xl font-serif font-bold mb-6 text-foreground">
                 Get In Touch<span className="text-primary">.</span>
               </h2>
             </Sparkles>
             <p className="text-lg text-muted-foreground font-light">
-              I'm open to new opportunities and collaborations. Feel free to
-              reach out.
+              I'm open to recruiter conversations, startup roles, and product team
+              collaborations. Reach out for cloud, AI, or full-stack opportunities.
             </p>
           </div>
+
+          {/* Social Quick-Links */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+            className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-10"
+          >
+            {SOCIAL_LINKS.map((s) => (
+              <Link
+                key={s.label}
+                href={s.href}
+                target={s.href.startsWith("mailto") ? "_self" : "_blank"}
+                rel="noopener noreferrer"
+                className={`flex flex-col items-center gap-2 p-4 rounded-2xl bg-gradient-to-br ${s.color} border ${s.border} hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group`}
+                aria-label={s.label}
+              >
+                <s.icon className={`w-6 h-6 ${s.iconColor} group-hover:scale-110 transition-transform`} />
+                <span className="text-xs font-semibold text-foreground/70">{s.label}</span>
+              </Link>
+            ))}
+          </motion.div>
 
           {/* Success/Error Message */}
           {submitStatus !== "idle" && (
             <div
-              className={`mb-8 p-4 rounded-xl flex items-center gap-3 ${
-                submitStatus === "success"
-                  ? "bg-green-50 text-green-700 border border-green-200"
-                  : "bg-red-50 text-red-700 border border-red-200"
-              }`}
+              className={`mb-8 p-4 rounded-xl flex items-center gap-3 ${submitStatus === "success"
+                ? "bg-green-50 text-green-700 border border-green-200"
+                : "bg-red-50 text-red-700 border border-red-200"
+                }`}
             >
               {submitStatus === "success" ? (
                 <CheckCircle size={20} />
@@ -229,9 +272,8 @@ export function Contact({ achievements, viewMoreHref }: ContactProps) {
               Or email me directly at
             </p>
             <a
-              href={`mailto:${
-                process.env.NEXT_PUBLIC_EMAIL || "agpas@example.com"
-              }`} // Fallback to avoid empty link
+              href={`mailto:${process.env.NEXT_PUBLIC_EMAIL || "agpas@example.com"
+                }`} // Fallback to avoid empty link
               className="text-primary font-serif italic text-xl hover:underline"
             >
               {process.env.NEXT_PUBLIC_EMAIL || "your-email@example.com"}

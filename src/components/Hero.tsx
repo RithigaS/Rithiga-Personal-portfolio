@@ -3,8 +3,56 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowDown, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowDown, Github, Linkedin, Mail, Download } from "lucide-react";
 import { motion } from "framer-motion";
+
+const ROLES = [
+  "Full Stack Developer",
+  "Generative AI Enthusiast",
+  "AWS Cloud Engineer",
+  "Software Engineer",
+];
+
+/**
+ * Animated Typing Hook
+ * Cycles through an array of strings with a typewriter + erase effect.
+ */
+function useTypingEffect(words: string[], speed = 80, eraseSpeed = 50, pause = 1800) {
+  const [displayed, setDisplayed] = useState("");
+  const [wordIndex, setWordIndex] = useState(0);
+  const [charIndex, setCharIndex] = useState(0);
+  const [isErasing, setIsErasing] = useState(false);
+
+  useEffect(() => {
+    const current = words[wordIndex];
+
+    if (!isErasing && charIndex < current.length) {
+      const t = setTimeout(() => setCharIndex((c) => c + 1), speed);
+      return () => clearTimeout(t);
+    }
+
+    if (!isErasing && charIndex === current.length) {
+      const t = setTimeout(() => setIsErasing(true), pause);
+      return () => clearTimeout(t);
+    }
+
+    if (isErasing && charIndex > 0) {
+      const t = setTimeout(() => setCharIndex((c) => c - 1), eraseSpeed);
+      return () => clearTimeout(t);
+    }
+
+    if (isErasing && charIndex === 0) {
+      setIsErasing(false);
+      setWordIndex((w) => (w + 1) % words.length);
+    }
+  }, [charIndex, isErasing, wordIndex, words, speed, eraseSpeed, pause]);
+
+  useEffect(() => {
+    setDisplayed(words[wordIndex].slice(0, charIndex));
+  }, [charIndex, wordIndex, words]);
+
+  return displayed;
+}
 
 /**
  * Floating Particles Background
@@ -54,6 +102,8 @@ const Particles = () => {
 };
 
 export function Hero() {
+  const typedRole = useTypingEffect(ROLES);
+
   return (
     <section
       id="home"
@@ -83,12 +133,12 @@ export function Hero() {
               <div className="relative w-full h-full rounded-[2rem] -rotate-3 overflow-hidden border-4 border-white/50 dark:border-white/10 shadow-2xl group">
                 <Image
                   src="/profile.jpg"
-                  alt="Rithiga S"
+                  alt="Rithiga Sadhasivam"
                   fill
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                   priority
                 />
-                {/* Glass overly highlight */}
+                {/* Glass overlay highlight */}
                 <div className="absolute inset-0 bg-gradient-to-tr from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               </div>
 
@@ -116,6 +166,16 @@ export function Hero() {
               >
                 <span className="text-2xl">💻</span>
               </motion.div>
+
+              {/* Cloud/AI badge */}
+              <motion.div
+                animate={{ x: [0, 8, 0] }}
+                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 2 }}
+                className="absolute top-1/2 -right-14 bg-card/80 backdrop-blur-md px-3 py-2 rounded-xl shadow-lg border border-primary/10 hidden lg:flex items-center gap-2"
+              >
+                <span className="text-lg">☁️</span>
+                <span className="text-xs font-semibold text-primary">AWS</span>
+              </motion.div>
             </motion.div>
           </div>
 
@@ -136,38 +196,73 @@ export function Hero() {
               {/* 2. Gradient Glow & 3. Animated Gradient Text */}
               <div className="relative inline-block">
                 <div className="absolute -inset-4 bg-gradient-to-r from-primary/20 via-secondary/20 to-primary/20 blur-xl opacity-50 rounded-full animate-text-gradient" />
-                <h1 className="relative text-5xl md:text-7xl lg:text-8xl font-serif font-bold tracking-tight">
+                <h1 className="relative text-4xl md:text-6xl lg:text-7xl font-serif font-bold tracking-tight">
                   <span className="bg-clip-text text-transparent bg-gradient-to-r from-foreground via-primary to-foreground animate-text-gradient bg-[length:200%_auto]">
-                    Rithiga S
+                    Rithiga Sadhasivam
                   </span>
                 </h1>
+                <p className="mt-4 text-base md:text-lg text-muted-foreground max-w-xl mx-auto lg:mx-0">
+                  Software Engineer | Full Stack Developer | Generative AI | AWS Cloud
+                </p>
               </div>
             </motion.div>
 
-            {/* Subtitle with slight delay */}
+            {/* Animated Typing Role */}
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, delay: 0.15, ease: "easeOut" }}
+              className="flex items-center gap-2 text-xl md:text-2xl font-semibold text-primary min-h-[2rem]"
+              aria-label="Animated role title"
+            >
+              <span>{typedRole}</span>
+              <span className="typing-cursor" aria-hidden="true" />
+            </motion.div>
+
+            {/* Tagline */}
             <motion.p
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-              className="text-lg md:text-xl text-muted-foreground max-w-[600px] leading-relaxed font-light"
+              transition={{ duration: 0.8, delay: 0.25, ease: "easeOut" }}
+              className="text-base md:text-lg text-muted-foreground max-w-[560px] leading-relaxed font-light"
             >
-              A passionate{" "}
-              <span className="text-foreground font-medium relative inline-block">
-                Full Stack Developer
-                <span className="absolute bottom-0 left-0 w-full h-[2px] bg-primary/30" />
-              </span>{" "}
-              crafting beautiful, intuitive, and scalable digital experiences.
+              Building{" "}
+              <span className="text-foreground font-medium">scalable web applications</span>,{" "}
+              <span className="text-foreground font-medium">AI-powered solutions</span>, and{" "}
+              <span className="text-foreground font-medium">cloud-native systems</span>.
             </motion.p>
+
+            {/* Specialty Badges */}
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.35, ease: "easeOut" }}
+              className="flex flex-wrap items-center justify-center lg:justify-start gap-2"
+            >
+              {[
+                { label: "Full Stack", emoji: "⚡" },
+                { label: "Generative AI", emoji: "🤖" },
+                { label: "AWS Cloud", emoji: "☁️" },
+              ].map((badge) => (
+                <span
+                  key={badge.label}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-xs font-semibold text-primary"
+                >
+                  <span>{badge.emoji}</span>
+                  {badge.label}
+                </span>
+              ))}
+            </motion.div>
 
             {/* Action Buttons */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
-              className="flex flex-wrap items-center justify-center lg:justify-start gap-6 mt-2"
+              className="flex flex-wrap items-center justify-center lg:justify-start gap-4 mt-2"
             >
               <Link
-                href="/#projects" // Changed to absolute path for routing consistency
+                href="/#projects"
                 className="px-8 py-4 rounded-full bg-primary text-primary-foreground font-semibold hover:bg-primary/90 transition-all shadow-lg hover:shadow-primary/25 hover:-translate-y-1"
               >
                 View Work
@@ -175,8 +270,9 @@ export function Hero() {
               <Link
                 href="/resume.pdf"
                 target="_blank"
-                className="px-8 py-4 rounded-full border border-border bg-background/50 backdrop-blur-sm hover:bg-secondary/50 transition-all font-semibold text-foreground hover:-translate-y-1"
+                className="inline-flex items-center gap-2 px-8 py-4 rounded-full border border-border bg-background/50 backdrop-blur-sm hover:bg-secondary/50 transition-all font-semibold text-foreground hover:-translate-y-1"
               >
+                <Download className="w-4 h-4" />
                 Resume
               </Link>
             </motion.div>
@@ -191,25 +287,27 @@ export function Hero() {
               {[
                 {
                   icon: Github,
-                  href: `https://github.com/${
-                    process.env.NEXT_PUBLIC_GITHUB_USERNAME || ""
-                  }`,
+                  href: `https://github.com/${process.env.NEXT_PUBLIC_GITHUB_USERNAME || ""
+                    }`,
+                  label: "GitHub",
                 },
                 {
                   icon: Linkedin,
-                  href: `https://linkedin.com/in/${
-                    process.env.NEXT_PUBLIC_LINKEDIN_USERNAME || ""
-                  }`,
+                  href: `https://linkedin.com/in/${process.env.NEXT_PUBLIC_LINKEDIN_USERNAME || ""
+                    }`,
+                  label: "LinkedIn",
                 },
                 {
                   icon: Mail,
                   href: `mailto:${process.env.NEXT_PUBLIC_EMAIL || ""}`,
+                  label: "Email",
                 },
               ].map((social, index) => (
                 <Link
                   key={index}
                   href={social.href}
                   target="_blank"
+                  aria-label={social.label}
                   className="hover:text-primary hover:scale-110 transition-all duration-300 p-2 hover:bg-secondary/20 rounded-full"
                 >
                   <social.icon className="w-6 h-6" />
