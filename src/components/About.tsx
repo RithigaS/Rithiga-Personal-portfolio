@@ -24,9 +24,9 @@ const COUNTER_TARGETS: CounterState = {
  */
 export function About() {
   const [counters, setCounters] = useState<CounterState>({
-    projects: 0,
-    aiSystems: 0,
-    awsServices: 0,
+    projects: 5,
+    aiSystems: 2,
+    awsServices: 1,
   });
   const [countersStarted, setCountersStarted] = useState(false);
   const sectionRef = useRef<HTMLElement | null>(null);
