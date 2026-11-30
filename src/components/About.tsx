@@ -11,9 +11,9 @@ interface CounterState {
 }
 
 const COUNTER_TARGETS: CounterState = {
-  projects: 18,
-  aiSystems: 5,
-  awsServices: 10,
+  projects: 7,
+  aiSystems: 4,
+  awsServices: 2,
 };
 
 /**
@@ -178,17 +178,14 @@ export function About() {
               {
                 label: "Projects Delivered",
                 value: counters.projects,
-                suffix: "+",
               },
               {
                 label: "AI Systems Built",
                 value: counters.aiSystems,
-                suffix: "+",
               },
               {
                 label: "AWS Services",
                 value: counters.awsServices,
-                suffix: "+",
               },
             ].map((stat) => (
               <motion.div
@@ -201,7 +198,6 @@ export function About() {
               >
                 <p className="text-4xl md:text-5xl font-bold text-foreground">
                   {stat.value}
-                  <span className="text-primary">{stat.suffix}</span>
                 </p>
                 <p className="mt-3 text-sm uppercase tracking-[0.3em] text-muted-foreground">
                   {stat.label}

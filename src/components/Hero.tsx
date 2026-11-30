@@ -8,7 +8,7 @@ import { motion } from "framer-motion";
 
 const ROLES = [
   "Full Stack Developer",
-  "Generative AI Enthusiast",
+  "Generative AI Engineer",
   "AWS Cloud Engineer",
   "Software Engineer",
 ];
@@ -135,6 +135,8 @@ export function Hero() {
                   src="/profile.jpg"
                   alt="Rithiga Sadhasivam"
                   fill
+                  sizes="(min-width: 1024px) 384px, (min-width: 768px) 320px, 256px"
+                  loading="eager"
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                   priority
                 />
@@ -202,7 +204,7 @@ export function Hero() {
                   </span>
                 </h1>
                 <p className="mt-4 text-base md:text-lg text-muted-foreground max-w-xl mx-auto lg:mx-0">
-                  Software Engineer | Full Stack Developer | Generative AI | AWS Cloud
+                Junior Software Engineer building full stack, AI, and AWS cloud applications.
                 </p>
               </div>
             </motion.div>

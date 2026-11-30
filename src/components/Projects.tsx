@@ -3,6 +3,7 @@
 import { Github, ExternalLink } from "lucide-react";
 import { motion } from "framer-motion";
 import Link from "next/link";
+import { resumeProjects } from "@/lib/resume-projects";
 import { Sparkles } from "./Sparkles";
 
 interface Project {
@@ -17,6 +18,7 @@ interface Project {
 
 interface ProjectsProps {
   projects: Project[];
+  loadFailed?: boolean;
   viewMoreHref?: string;
   title?: React.ReactNode;
   description?: string;
@@ -29,6 +31,7 @@ interface ProjectsProps {
  */
 export function Projects({
   projects,
+  loadFailed = false,
   viewMoreHref,
   title = (
     <>
@@ -37,6 +40,7 @@ export function Projects({
   ),
   description = "A curated selection of my work, showcasing my passion for clean code and problem-solving.",
 }: ProjectsProps) {
+  const visibleProjects: Project[] = loadFailed ? resumeProjects : projects;
   return (
     <section id="projects" className="py-24 bg-background relative">
       <div className="container px-6 mx-auto">
@@ -57,8 +61,13 @@ export function Projects({
           </div>
         )}
 
+        {visibleProjects.length === 0 && (
+          <p className="text-center text-muted-foreground">
+            No projects have been published yet.
+          </p>
+        )}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-          {projects.map((project, index) => (
+          {visibleProjects.map((project, index) => (
             <motion.div
               key={project._id}
               initial={{ opacity: 0, y: 30 }}

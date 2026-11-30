@@ -19,10 +19,12 @@ async function getProjects() {
 }
 
 export default async function ProjectsPage() {
-  let projects = [];
+  let projects: Awaited<ReturnType<typeof getProjects>> = [];
+  let loadFailed = false;
   try {
     projects = await getProjects();
   } catch (err) {
+    loadFailed = true;
     console.error("Projects Page Error:", err);
   }
 
@@ -39,7 +41,7 @@ export default async function ProjectsPage() {
             elegance.
           </p>
         </div>
-        <Projects projects={projects} title={null} description="" />
+        <Projects projects={projects} loadFailed={loadFailed} title={null} description="" />
       </div>
       <footer className="py-8 text-center text-sm text-muted-foreground border-t bg-secondary/5 mt-auto">
         <p className="font-serif">

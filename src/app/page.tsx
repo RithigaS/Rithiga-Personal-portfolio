@@ -19,8 +19,9 @@ export const dynamic = "force-dynamic"; // For demo purposes, ensure fresh data
 async function getData() {
   await dbConnect();
 
-  const projects = await Project.find({ featured: true })
-    .sort({ createdAt: -1 })
+  const projects = await Project.find({})
+    .sort({ featured: -1, createdAt: -1 })
+    .limit(3)
     .lean();
   const skills = await Skill.find({}).lean();
   const experience = await ExperienceModel.find({}).lean(); // Sort by date if needed
@@ -70,7 +71,7 @@ export default async function Home() {
       <Navbar />
       <Hero />
       <About />
-      <Projects projects={data.projects.slice(0, 3)} viewMoreHref="/projects" />
+      <Projects projects={data.projects} loadFailed={dbError} viewMoreHref="/projects" />
       <Skills skills={data.skills} />
       <Experience experience={data.experience} />
       <Certifications achievements={data.achievements} />

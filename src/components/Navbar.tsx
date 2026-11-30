@@ -62,6 +62,8 @@ export function Navbar() {
               src="/profile.jpg"
               alt="Rithiga Sadhasivam"
               fill
+              sizes="40px"
+              loading="eager"
               className="object-cover"
             />
           </div>
