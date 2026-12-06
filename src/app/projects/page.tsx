@@ -1,3 +1,4 @@
+import { fallbackProjects } from "@/lib/fallbackProjects";
 import { Navbar } from "@/components/Navbar";
 import { Projects } from "@/components/Projects";
 import dbConnect from "@/lib/mongodb";
@@ -41,7 +42,7 @@ export default async function ProjectsPage() {
             elegance.
           </p>
         </div>
-        <Projects projects={projects} loadFailed={loadFailed} title={null} description="" />
+        <Projects projects={projects.length ? projects : fallbackProjects} loadFailed={loadFailed} title={null} description="" />
       </div>
       <footer className="py-8 text-center text-sm text-muted-foreground border-t bg-secondary/5 mt-auto">
         <p className="font-serif">

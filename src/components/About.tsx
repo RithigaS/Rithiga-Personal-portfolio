@@ -2,20 +2,6 @@
 
 import { motion } from "framer-motion";
 import { Sparkles } from "./Sparkles";
-import { useEffect, useRef, useState } from "react";
-
-interface CounterState {
-  projects: number;
-  aiSystems: number;
-  awsServices: number;
-}
-
-const COUNTER_TARGETS: CounterState = {
-  projects: 7,
-  aiSystems: 4,
-  awsServices: 2,
-};
-
 /**
  * About Component
  * Updated content reflects Rithiga's journey:
@@ -23,78 +9,6 @@ const COUNTER_TARGETS: CounterState = {
  * Glass card layout with elegant typography and subtle motion preserved.
  */
 export function About() {
-  const [counters, setCounters] = useState<CounterState>({
-    projects: 5,
-    aiSystems: 2,
-    awsServices: 1,
-  });
-  const [countersStarted, setCountersStarted] = useState(false);
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const intervalRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setCountersStarted(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.35 }
-    );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
-    return () => {
-      observer.disconnect();
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!countersStarted) return;
-
-    intervalRef.current = window.setInterval(() => {
-      setCounters((prev) => {
-        const next = { ...prev };
-        const keys: Array<keyof CounterState> = [
-          "projects",
-          "aiSystems",
-          "awsServices",
-        ];
-        keys.forEach((key) => {
-          const target = COUNTER_TARGETS[key];
-          const value = prev[key];
-          if (value < target) {
-            next[key] = Math.min(
-              value + Math.max(1, Math.ceil(target / 18)),
-              target
-            );
-          }
-        });
-        return next;
-      });
-    }, 40);
-
-    return () => {
-      if (intervalRef.current !== null) {
-        window.clearInterval(intervalRef.current);
-      }
-    };
-  }, [countersStarted]);
-
-  useEffect(() => {
-    const finished =
-      counters.projects === COUNTER_TARGETS.projects &&
-      counters.aiSystems === COUNTER_TARGETS.aiSystems &&
-      counters.awsServices === COUNTER_TARGETS.awsServices;
-
-    if (finished && intervalRef.current !== null) {
-      window.clearInterval(intervalRef.current);
-    }
-  }, [counters]);
-
   const journey = [
     {
       icon: "⚡",
@@ -122,7 +36,6 @@ export function About() {
   return (
     <section
       id="about"
-      ref={sectionRef}
       className="py-24 bg-secondary/20 relative overflow-hidden"
     >
       {/* Decorative Floating Blobs */}
@@ -171,39 +84,6 @@ export function About() {
             <p className="mt-4 text-muted-foreground text-lg font-light max-w-xl mx-auto">
               Hi, I&#39;m <span className="text-foreground font-semibold">Rithiga Sadhasivam</span>, a Software Engineer focused on modern web applications, intelligent AI systems, and cloud-native platform engineering.
             </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-12">
-            {[
-              {
-                label: "Projects Delivered",
-                value: counters.projects,
-              },
-              {
-                label: "AI Systems Built",
-                value: counters.aiSystems,
-              },
-              {
-                label: "AWS Services",
-                value: counters.awsServices,
-              },
-            ].map((stat) => (
-              <motion.div
-                key={stat.label}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6 }}
-                viewport={{ once: true }}
-                className="rounded-3xl border border-primary/10 bg-card/90 backdrop-blur-sm p-6 text-center shadow-sm"
-              >
-                <p className="text-4xl md:text-5xl font-bold text-foreground">
-                  {stat.value}
-                </p>
-                <p className="mt-3 text-sm uppercase tracking-[0.3em] text-muted-foreground">
-                  {stat.label}
-                </p>
-              </motion.div>
-            ))}
           </div>
 
           {/* Intro Card */}

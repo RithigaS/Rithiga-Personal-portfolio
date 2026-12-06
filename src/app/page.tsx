@@ -1,3 +1,4 @@
+import { fallbackProjects } from "@/lib/fallbackProjects";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { About } from "@/components/About";
@@ -71,7 +72,7 @@ export default async function Home() {
       <Navbar />
       <Hero />
       <About />
-      <Projects projects={data.projects} loadFailed={dbError} viewMoreHref="/projects" />
+      <Projects projects={data.projects.length ? data.projects : fallbackProjects} loadFailed={dbError} viewMoreHref="/projects" />
       <Skills skills={data.skills} />
       <Experience experience={data.experience} />
       <Certifications achievements={data.achievements} />
